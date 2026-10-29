@@ -57,6 +57,30 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Regional & Specialty Focus Hub for Doctors */}
+        <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", paddingTop: 28, paddingBottom: 24, marginBottom: 20 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+            <span style={{ display: "inline-block", width: 16, height: 1, background: "#2563EB" }} />
+            <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#2563EB", letterSpacing: ".12em", textTransform: "uppercase" }}>
+              {lang === "en" ? "Regional Centers & Specialized Practice IT" : "Regionale Standorte & Spezialgebiete"}
+            </span>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "14px 28px" }}>
+            <a href={`/${lang}/praxis-it-zuerich`} style={{ color: "#E5E7EB", fontSize: 13, textDecoration: "none" }} className="ft-l">
+              📍 {lang === "en" ? "Practice IT Support Zurich" : "Praxis-IT & Support Zürich"}
+            </a>
+            <a href={`/${lang}/praxis-it-winterthur`} style={{ color: "#E5E7EB", fontSize: 13, textDecoration: "none" }} className="ft-l">
+              📍 {lang === "en" ? "Practice IT Support Winterthur" : "Praxis-IT & Support Winterthur"}
+            </a>
+            <a href={`/${lang}/fmh-it-grundschutz-schweiz`} style={{ color: "#E5E7EB", fontSize: 13, textDecoration: "none" }} className="ft-l">
+              🛡 {lang === "en" ? "FMH IT-Grundschutz Audit Switzerland" : "FMH IT-Grundschutz & nDSG Audit"}
+            </a>
+            <a href={`/${lang}/tomedo-support-schweiz`} style={{ color: "#E5E7EB", fontSize: 13, textDecoration: "none" }} className="ft-l">
+              🍏 {lang === "en" ? "tomedo Support Switzerland" : "tomedo Support & Praxissoftware Schweiz"}
+            </a>
+          </div>
+        </div>
+
         <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 24 }}>
           <div className="ft-bot" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <p style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#9CA3AF", letterSpacing: ".04em" }}>{t.footer.copy}</p>

@@ -8,6 +8,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: lang === "en" ? "Case Studies | Medical IT Solutions" : "Fallstudien | Praxis-IT Lösungen",
     description: lang === "en" ? "Read our case studies about how we helped medical practices in Switzerland achieve IT security, Tomedo integration, and nDSG compliance." : "Lesen Sie unsere Fallstudien darüber, wie wir Arztpraxen in der Schweiz bei IT-Sicherheit, tomedo-Integration und nDSG-Konformität geholfen haben.",
+    alternates: {
+      canonical: `/${lang}/fallstudien`,
+      languages: {
+        "x-default": "/de-CH/fallstudien",
+        "de-CH": "/de-CH/fallstudien",
+        "en": "/en/fallstudien",
+      },
+    },
   };
 }
 

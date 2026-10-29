@@ -7,6 +7,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: t.services.tag,
     description: t.services.title.replace("\n", " "),
+    alternates: {
+      canonical: `/${lang}/leistungen`,
+      languages: {
+        "x-default": "/de-CH/leistungen",
+        "de-CH": "/de-CH/leistungen",
+        "en": "/en/leistungen",
+      },
+    },
   };
 }
 

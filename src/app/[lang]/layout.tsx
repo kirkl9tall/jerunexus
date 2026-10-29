@@ -29,7 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       : ["IT-Support für Arztpraxen", "Praxis-IT Schweiz", "Premium IT Service Schweiz", "tomedo Support Schweiz", "axenita praxissoftware", "FMH IT-Grundschutz", "Medizinisches Netzwerk"],
     metadataBase: new URL("https://jerumed-nexus.ch"),
     alternates: {
-      canonical: `/${lang}`,
       languages: {
         "x-default": "/de-CH",
         ...Object.fromEntries(locales.map((l) => [l, `/${l}`]))
@@ -64,7 +63,6 @@ export default async function LangLayout({ children, params }: Readonly<{ childr
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService", "ITService"],
     "@id": "https://jerumed-nexus.ch/#organization",
-    "mainEntityOfPage": `https://jerumed-nexus.ch/${lang}`,
     name: "Jerumed Nexus",
     url: "https://jerumed-nexus.ch",
     logo: "https://jerumed-nexus.ch/brand/logo-mark-dark.png",

@@ -18,6 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: cs.challenge.substring(0, 150) + "...",
     alternates: {
       canonical: `/${lang}/fallstudien/${slug}`,
+      languages: {
+        "x-default": `/de-CH/fallstudien/${slug}`,
+        "de-CH": `/de-CH/fallstudien/${slug}`,
+        "en": `/en/fallstudien/${slug}`,
+      },
     }
   };
 }

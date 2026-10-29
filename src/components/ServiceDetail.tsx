@@ -62,6 +62,45 @@ export default function ServiceDetail() {
         </div>
       </section>
 
+      {/* Visible FAQ Section — validates FAQPage Schema.org structured data */}
+      <section style={{ padding: "60px 40px 90px", background: "#F9FAFB", borderTop: "1px solid #E5E7EB" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+            <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
+            <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>
+              {lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "HÄUFIG GESTELLTE FRAGEN"}
+            </span>
+          </div>
+          <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(26px,3vw,36px)", fontWeight: 700, color: INK, letterSpacing: "-.02em", marginBottom: 36 }}>
+            {lang === "en" ? "Questions about our Medical IT Services" : "Häufige Fragen zu unseren Praxis-IT Dienstleistungen"}
+          </h2>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <details style={{ background: "#fff", border: "1px solid #E5E7EB", padding: "20px 24px", cursor: "pointer" }} open>
+              <summary style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, color: INK, outline: "none" }}>
+                {lang === "en" ? "Do you provide support for tomedo and Axenita in Switzerland?" : "Bieten Sie Support für tomedo und Axenita in der Schweiz an?"}
+              </summary>
+              <p style={{ marginTop: 14, fontSize: 15, lineHeight: 1.8, color: "#4B5563" }}>
+                {lang === "en"
+                  ? "Yes, we are specialists in integrating and supporting tomedo, Axenita, and other major medical practice software platforms across Switzerland."
+                  : "Ja, wir sind spezialisiert auf die Integration und den Support von tomedo, Axenita und anderen führenden Praxissoftware-Plattformen in der ganzen Schweiz."}
+              </p>
+            </details>
+
+            <details style={{ background: "#fff", border: "1px solid #E5E7EB", padding: "20px 24px", cursor: "pointer" }} open>
+              <summary style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, color: INK, outline: "none" }}>
+                {lang === "en" ? "Are your IT solutions compliant with nDSG and FMH IT-Grundschutz?" : "Sind Ihre IT-Lösungen nDSG- und FMH IT-Grundschutz-konform?"}
+              </summary>
+              <p style={{ marginTop: 14, fontSize: 15, lineHeight: 1.8, color: "#4B5563" }}>
+                {lang === "en"
+                  ? "Absolutely. All our healthcare IT solutions are fully compliant with the new Swiss Data Protection Act (nDSG) and follow FMH IT-Grundschutz standards for medical practices."
+                  : "Absolut. Alle unsere IT-Lösungen für das Gesundheitswesen sind vollständig konform mit dem neuen Schweizer Datenschutzgesetz (nDSG) und richten sich nach den FMH IT-Grundschutz-Standards für Arztpraxen."}
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section style={{ background: INK, padding: "80px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 32 }}>
           <div>

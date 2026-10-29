@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/lib/translations";
@@ -66,6 +67,25 @@ const SVG_ICONS = [
   <path key="p" d="M22 12h-4l-3 9L9 3l-3 9H2"/>,
   <><path key="p1" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle key="c" cx="9" cy="7" r="4"/><path key="p2" d="M23 21v-2a4 4 0 00-3-3.87"/><path key="p3" d="M16 3.13a4 4 0 010 7.75"/></>,
 ];
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const isEn = lang === "en";
+  return {
+    title: isEn ? "Jerumed Nexus | IT Solutions for Healthcare" : "IT-Support & Services für Arztpraxen in der Schweiz | Jerumed Nexus",
+    description: isEn
+      ? "Professional IT services for medical practices in Switzerland. Cybersecurity, network, EMR integration, lab middleware and managed IT."
+      : "Premium IT-Support für Schweizer Arztpraxen: FMH IT-Grundschutz, tomedo & Axenita Integration, Praxissoftware & nDSG-konforme IT.",
+    alternates: {
+      canonical: `/${lang}`,
+      languages: {
+        "x-default": "/de-CH",
+        "de-CH": "/de-CH",
+        "en": "/en",
+      },
+    },
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import { getDictionary } from "@/lib/translations";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  const t = getDictionary(lang);
+  const isEn = lang === "en";
+
   return {
-    title: t.pages.technology.heroTitle,
-    description: t.pages.technology.heroSub,
+    title: isEn ? "Technology Stack & Medical Integrations | Jerumed Nexus" : "Technologie & Medizintechnik-Integration | Jerumed Nexus",
+    description: isEn
+      ? "Our technology stack for healthcare: HL7, ASTM, tomedo, Swiss Cloud, WireGuard, and OPNsense firewall security."
+      : "Unser Technologiestack für Arztpraxen: HL7, ASTM, tomedo, Swiss Cloud, WireGuard VPN und OPNsense für höchste Ausfallsicherheit.",
+    alternates: {
+      canonical: `/${lang}/technologie`,
+      languages: {
+        "x-default": "/de-CH/technologie",
+        "de-CH": "/de-CH/technologie",
+        "en": "/en/technologie",
+      },
+    },
   };
 }
 
