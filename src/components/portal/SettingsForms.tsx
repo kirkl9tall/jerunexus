@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import type { PortalDict } from "@/lib/portal-i18n";
 
 type SettingsDict = PortalDict["settings"];
@@ -124,7 +125,7 @@ function AvatarForm({ avatarUrl, name, t }: Readonly<{ avatarUrl: string | null;
       {msg && <div className={msg.kind === "ok" ? "p-success" : "p-error"}>{msg.text}</div>}
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
         {preview ? (
-          <img src={preview} alt={t.avatar} style={{ width: 72, height: 72, objectFit: "cover", borderRadius: "50%" }} />
+          <Image src={preview} alt={t.avatar} width={72} height={72} style={{ width: 72, height: 72, objectFit: "cover", borderRadius: "50%" }} unoptimized />
         ) : (
           <div style={{ width: 72, height: 72, borderRadius: "50%", background: "var(--green)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 700 }}>
             {initials}

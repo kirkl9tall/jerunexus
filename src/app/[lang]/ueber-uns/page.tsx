@@ -1,5 +1,6 @@
 "use client";
 import { useParams } from "next/navigation";
+import Image from "next/image";
 import { getDictionary } from "@/lib/translations";
 import PageLayout from "@/components/PageLayout";
 import { team } from "@/lib/team";
@@ -59,8 +60,7 @@ const GitHubIcon = (
 function PartnerBadge({ e }: Readonly<{ e: PartnerEntity }>) {
   if (e.logo) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={e.logo} alt={e.name} className="ab-logo" style={{ height: 26, width: "auto", objectFit: "contain" }} loading="lazy" />
+      <Image src={e.logo} alt={e.name} width={100} height={26} className="ab-logo" style={{ height: 26, width: "auto", objectFit: "contain" }} unoptimized />
     );
   }
   return <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 13, color: "#374151", background: OFF, border: `1px solid ${LINE}`, borderRadius: 8, padding: "8px 16px" }}>{e.name}</span>;

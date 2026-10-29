@@ -1,12 +1,14 @@
-"use client";
-import { useState, useEffect, useRef } from "react";
-import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { getDictionary } from "@/lib/translations";
 import Navbar from "@/components/Navbar";
+import RevealOnScroll from "@/components/home/RevealOnScroll";
+import StatValue from "@/components/home/AnimatedCounter";
+import InteractiveChecklist from "@/components/home/InteractiveChecklist";
+import HeroButtons from "@/components/home/HeroButtons";
+import PricingCards from "@/components/home/PricingCards";
 
-const B  = "#2563EB";
-const BD = "#1d4ed8";
+const B  = "#1D4ED8";
 const INK = "#0A0A0A";
 // Deep navy gradient + subtle grid — for the dark landing sections (matches the reference).
 const NAVY_BG = "linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(900px 520px at 12% 12%,rgba(37,99,235,.20),transparent 60%),linear-gradient(160deg,#0c1f3d 0%,#0a1830 55%,#081326 100%)";
@@ -25,8 +27,6 @@ const PARTNER_LOGOS = [
 ];
 
 // Featured partners — shown as containers in the "Our Partners" section.
-// Empty `logo` renders a placeholder slot; drop the file in
-// /public/logos/partners/ and set `logo` to fill it.
 const PARTNERS = [
   { name: "tomedo", logo: "/logos/partners/tomedo.webp", fill: true },
   { name: "Fonio", logo: "/logos/partners/fonio.webp", fill: false },
@@ -52,55 +52,6 @@ const TECH_LOGOS = [
   { src: "/logos/tech/twilio.png", alt: "Twilio" },
 ];
 
-function R({ children, delay = 0 }: Readonly<{ children: React.ReactNode; delay?: number }>) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [v, setV] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) setV(true); }, { threshold: 0.07 });
-    o.observe(el); return () => o.disconnect();
-  }, []);
-  return (
-    <div ref={ref} style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(28px)", transition: `opacity .7s ease ${delay}s, transform .7s ease ${delay}s` }}>
-      {children}
-    </div>
-  );
-}
-
-function Counter({ end, suffix = "" }: Readonly<{ end: string | number; suffix?: string }>) {
-  const [val, setVal] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true;
-        const num = Number.parseInt(String(end), 10) || 0; if (!num) return;
-        let cur = 0; const step = Math.max(1, Math.floor(num / 50));
-        const iv = setInterval(() => { cur = Math.min(cur + step, num); setVal(cur); if (cur >= num) clearInterval(iv); }, 40);
-      }
-    }, { threshold: 0.3 });
-    obs.observe(el); return () => obs.disconnect();
-  }, [end]);
-  return <span ref={ref}>{val}{suffix}</span>;
-}
-
-/** Renders a stat value, animating the numeric ones. */
-function StatValue({ n }: Readonly<{ n: string }>) {
-  if (n === "11") return <Counter end={11} />;
-  if (n === "6+") return <Counter end={6} suffix="+" />;
-  if (n === "100%") return <Counter end={100} suffix="%" />;
-  return <>{n}</>;
-}
-
-/** Colour + copy tier for the self-assessment score. */
-function scoreTier(score: number): { color: string; bg: string; level: "good" | "warn" | "bad" } {
-  if (score >= 5) return { color: "#10B981", bg: "rgba(16,185,129,.08)", level: "good" };
-  if (score >= 3) return { color: "#F59E0B", bg: "rgba(245,158,11,.08)", level: "warn" };
-  return { color: "#EF4444", bg: "rgba(239,68,68,.08)", level: "bad" };
-}
-
 const SVG_ICONS = [
   <><rect key="r" x="3" y="11" width="18" height="11" rx="2"/><path key="p" d="M7 11V7a5 5 0 0110 0v4"/><circle key="c" cx="12" cy="16" r="1"/></>,
   <><circle key="c" cx="12" cy="12" r="10"/><line key="l" x1="2" y1="12" x2="22" y2="12"/><path key="p" d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10"/></>,
@@ -116,31 +67,24 @@ const SVG_ICONS = [
   <><path key="p1" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle key="c" cx="9" cy="7" r="4"/><path key="p2" d="M23 21v-2a4 4 0 00-3-3.87"/><path key="p3" d="M16 3.13a4 4 0 010 7.75"/></>,
 ];
 
-export default function Home() {
-  const params = useParams();
-  const router = useRouter();
-  const lang   = String(params.lang ?? "de-CH");
-  const t      = getDictionary(lang);
-
-  const [checks, setChecks] = useState([false,false,false,false,false,false]);
-  const score = checks.filter(Boolean).length;
-  const tier = scoreTier(score);
-
-  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const t = getDictionary(lang);
 
   return (
-    <div style={{ background: "#fff", color: INK, fontFamily: "'Inter',system-ui,sans-serif" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+    <div style={{ background: "#fff", color: INK, fontFamily: "var(--font-inter, 'Inter'), system-ui, sans-serif" }}>
       {/* Shared site nav — transparent over the hero, white when sticky */}
       <Navbar />
+
+      <main>
 
       {/* ══════════════════════════════════════
           HERO — full dark, editorial headline
       ══════════════════════════════════════ */}
       <section id="hero" className="hero-bg">
-        {/* IT photo — full bleed background */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none", backgroundImage: "url('/hqq.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", imageRendering: "crisp-edges" }}>
+        {/* IT photo — full bleed background (Next.js Image for LCP optimization) */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+          <Image src="/hqq.webp" alt="" fill sizes="100vw" priority style={{ objectFit: "cover", objectPosition: "center" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(10,10,10,.75) 0%, rgba(10,10,10,.6) 60%, rgba(10,10,10,.85) 100%)" }} />
         </div>
 
@@ -149,11 +93,11 @@ export default function Home() {
           {/* Eyebrow */}
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 40 }}>
             <span style={{ display: "inline-block", width: 44, height: 2, background: B }} />
-            <span style={{ fontFamily: "'DM Mono',monospace", fontSize: "clamp(16px,1.9vw,24px)", fontWeight: 500, color: "#fff", letterSpacing: ".16em", textTransform: "uppercase" }}>{t.hero.pre}</span>
+            <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: "clamp(16px,1.9vw,24px)", fontWeight: 500, color: "#fff", letterSpacing: ".16em", textTransform: "uppercase" }}>{t.hero.pre}</span>
           </div>
 
           {/* Headline — massive */}
-          <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(60px,10vw,130px)", fontWeight: 700, color: "#fff", lineHeight: .92, letterSpacing: "-.04em", marginBottom: 40, maxWidth: 900 }}>
+          <h1 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(60px,10vw,130px)", fontWeight: 700, color: "#fff", lineHeight: .92, letterSpacing: "-.04em", marginBottom: 40, maxWidth: 900 }}>
             {t.hero.h1}
             <span style={{ color: B }}>.</span>
           </h1>
@@ -163,20 +107,7 @@ export default function Home() {
               <p style={{ fontSize: "clamp(15px,1.6vw,18px)", color: "#fff", maxWidth: 520, lineHeight: 1.7, marginBottom: 36 }}>
                 {t.hero.post} — {t.hero.p}
               </p>
-              <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-                <button onClick={() => go("services")}
-                  style={{ background: B, border: "none", padding: "14px 32px", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", letterSpacing: ".04em", transition: "background .2s" }}
-                  onMouseOver={(e) => (e.currentTarget.style.background = BD)}
-                  onFocus={(e) => (e.currentTarget.style.background = BD)}
-                  onMouseOut={(e) => (e.currentTarget.style.background = B)}
-                  onBlur={(e) => (e.currentTarget.style.background = B)}>{t.hero.btn1} →</button>
-                <button onClick={() => router.push(`/${lang}/kontakt`)}
-                  style={{ background: "none", border: "1px solid rgba(255,255,255,.2)", padding: "14px 32px", color: "rgba(255,255,255,.75)", fontSize: 14, fontFamily: "inherit", cursor: "pointer", letterSpacing: ".04em", transition: "all .2s" }}
-                  onMouseOver={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,.5)"; e.currentTarget.style.color = "#fff"; }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,.5)"; }}
-                  onMouseOut={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,.2)"; e.currentTarget.style.color = "rgba(255,255,255,.75)"; }}
-                  onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,.2)"; }}>{t.hero.btn2}</button>
-              </div>
+              <HeroButtons btn1={t.hero.btn1} btn2={t.hero.btn2} />
             </div>
           </div>
         </div>
@@ -186,8 +117,8 @@ export default function Home() {
           <div className="hl-wrap" style={{ maxWidth: 1400, margin: "0 auto", display: "flex" }}>
             {t.highlights.map((h, i) => (
               <div key={h.t} className={`hl-card${i === 1 ? " active" : ""}`}>
-                <p style={{ fontFamily: "'DM Mono',monospace", fontSize: 18, letterSpacing: ".08em", color: B, textTransform: "uppercase", marginBottom: 18, fontWeight: 700 }}>0{i + 1}</p>
-                <h3 className="hl-t" style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, color: "#fff", marginBottom: 12 }}>{h.t}</h3>
+                <p style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 18, letterSpacing: ".08em", color: B, textTransform: "uppercase", marginBottom: 18, fontWeight: 700 }}>0{i + 1}</p>
+                <h3 className="hl-t" style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 18, fontWeight: 700, color: "#fff", marginBottom: 12 }}>{h.t}</h3>
                 <p className="hl-d" style={{ fontSize: 14, lineHeight: 1.65, color: "rgba(255,255,255,.75)" }}>{h.d}</p>
               </div>
             ))}
@@ -202,7 +133,7 @@ export default function Home() {
         <div className="stb" style={{ maxWidth: 1400, margin: "0 auto", padding: "48px 40px", display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 24 }}>
           {t.stats.map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(36px,5vw,56px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", lineHeight: 1 }}>
+              <div style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(36px,5vw,56px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", lineHeight: 1 }}>
                 <StatValue n={s.n} />
               </div>
               <div style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,.7)", marginTop: 8, letterSpacing: ".06em", textTransform: "uppercase" }}>{s.l}</div>
@@ -215,35 +146,36 @@ export default function Home() {
           ABOUT
       ══════════════════════════════════════ */}
       <section id="about" style={{ position: "relative", minHeight: "80vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
-        {/* Background image — full bleed */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0, backgroundImage: "url('/digitalisation.webp')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
+        {/* Background image — full bleed (Next.js Image for optimization) */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+          <Image src="/digitalisation.webp" alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.75) 55%, rgba(10,10,10,.4) 100%)" }} />
         </div>
 
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1400, margin: "0 auto", padding: "120px 40px", width: "100%" }}>
-          <R>
+          <RevealOnScroll>
             <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 28 }}>
               <span style={{ display: "inline-block", width: 44, height: 2, background: B }} />
-              <span style={{ fontFamily: "'DM Mono',monospace", fontSize: "clamp(16px,1.9vw,24px)", fontWeight: 500, color: B, letterSpacing: ".16em", textTransform: "uppercase" }}>{t.pages.about.hero.eyebrow}</span>
+              <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: "clamp(16px,1.9vw,24px)", fontWeight: 500, color: B, letterSpacing: ".16em", textTransform: "uppercase" }}>{t.pages.about.hero.eyebrow}</span>
             </div>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(44px,7vw,96px)", fontWeight: 700, color: "#fff", lineHeight: .98, letterSpacing: "-.04em", marginBottom: 30, maxWidth: 1040 }}>{t.pages.about.hero.title}</h2>
-            <p style={{ fontSize: "clamp(14px,1.4vw,16px)", color: "rgba(255,255,255,.62)", lineHeight: 1.8, maxWidth: 720, marginBottom: 44 }}>{t.pages.about.hero.description}</p>
-          </R>
-          <R delay={.1}>
+            <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(44px,7vw,96px)", fontWeight: 700, color: "#fff", lineHeight: .98, letterSpacing: "-.04em", marginBottom: 30, maxWidth: 1040 }}>{t.pages.about.hero.title}</h2>
+            <p style={{ fontSize: "clamp(14px,1.4vw,16px)", color: "rgba(255,255,255,.65)", lineHeight: 1.8, maxWidth: 720, marginBottom: 44 }}>{t.pages.about.hero.description}</p>
+          </RevealOnScroll>
+          <RevealOnScroll delay={.1}>
             <div className="sg" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16, maxWidth: 860, marginBottom: 32 }}>
               {t.pages.about.hero.cards.map((c) => (
                 <div key={c.title} style={{ padding: "26px 24px", background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.12)" }}>
-                  <h4 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 16, fontWeight: 700, color: "#fff", marginBottom: 10, letterSpacing: "-.01em" }}>{c.title}</h4>
+                  <h3 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 16, fontWeight: 700, color: "#fff", marginBottom: 10, letterSpacing: "-.01em" }}>{c.title}</h3>
                   <p style={{ fontSize: 13, lineHeight: 1.7, color: "rgba(255,255,255,.6)" }}>{c.body}</p>
                 </div>
               ))}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               {t.pages.about.hero.badges.map((bd) => (
-                <span key={bd} style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "rgba(255,255,255,.7)", background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", borderRadius: 6, padding: "8px 14px", letterSpacing: ".1em", textTransform: "uppercase" }}>{bd}</span>
+                <span key={bd} style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "rgba(255,255,255,.7)", background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", borderRadius: 6, padding: "8px 14px", letterSpacing: ".1em", textTransform: "uppercase" }}>{bd}</span>
               ))}
             </div>
-          </R>
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -252,37 +184,35 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section id="services" style={{ padding: "100px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
+          <RevealOnScroll>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24, marginBottom: 56 }}>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                   <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-                  <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.services.tag}</span>
+                  <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.services.tag}</span>
                 </div>
-                <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.services.title}</h2>
+                <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.services.title}</h2>
               </div>
-              <button onClick={() => router.push(`/${lang}/leistungen`)}
-                style={{ background: "none", border: "1px solid #D1D5DB", padding: "10px 22px", fontSize: 13, fontWeight: 600, color: "#374151", fontFamily: "inherit", cursor: "pointer", letterSpacing: ".04em", transition: "all .2s", whiteSpace: "nowrap" }}
-                onMouseOver={(e) => { e.currentTarget.style.background = INK; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = INK; }}
-                onFocus={(e) => { e.currentTarget.style.background = INK; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = "none"; e.currentTarget.style.color = "#374151"; e.currentTarget.style.borderColor = "#D1D5DB"; }}
-                onBlur={(e) => { e.currentTarget.style.background = "none"; }}>{t.services.allBtn}</button>
+              <Link href={`/${lang}/leistungen`}
+                style={{ background: "none", border: "1px solid #D1D5DB", padding: "10px 22px", fontSize: 13, fontWeight: 600, color: "#374151", fontFamily: "inherit", letterSpacing: ".04em", transition: "all .2s", whiteSpace: "nowrap", textDecoration: "none", display: "inline-block" }}>
+                {t.services.allBtn}
+              </Link>
             </div>
-          </R>
+          </RevealOnScroll>
           <div className="sg" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 0, border: "1px solid #E5E7EB" }}>
             {t.services.items.map((s, i) => (
-              <R key={s.slug} delay={i * .03}>
-                <a href={`/${lang}/leistungen/${s.slug}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+              <RevealOnScroll key={s.slug} delay={i * .03}>
+                <Link href={`/${lang}/leistungen/${s.slug}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
                   <div className="svc-card" style={{ borderRight: (i + 1) % 3 === 0 ? "none" : "1px solid #E5E7EB", borderBottom: i < t.services.items.length - 3 ? "1px solid #E5E7EB" : "none" }}>
                     <div className="svc-ico" style={{ width: 44, height: 44, background: "#F3F4F6", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, transition: "background .2s", flexShrink: 0 }}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={B} strokeWidth="1.5" style={{ transition: "stroke .2s" }}>{SVG_ICONS[i] ?? SVG_ICONS[0]}</svg>
                     </div>
-                    <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 16, fontWeight: 600, color: INK, marginBottom: 10 }}>{s.t}</h3>
+                    <h3 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 16, fontWeight: 600, color: INK, marginBottom: 10 }}>{s.t}</h3>
                     <p style={{ fontSize: 13, lineHeight: 1.65, color: "#6B7280", marginBottom: 20 }}>{s.d}</p>
                     <span style={{ fontSize: 12, fontWeight: 600, color: B, letterSpacing: ".06em", textTransform: "uppercase" }}>{t.services.learnMore} →</span>
                   </div>
-                </a>
-              </R>
+                </Link>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -292,49 +222,14 @@ export default function Home() {
           CHECKLIST — dark
       ══════════════════════════════════════ */}
       <section style={{ background: NAVY_BG, backgroundSize: NAVY_SIZE, padding: "100px 40px" }}>
-        <div style={{ maxWidth: 800, margin: "0 auto" }}>
-          <R>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-              <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-              <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.checklist.tag}</span>
-            </div>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,44px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", marginBottom: 12 }}>{t.checklist.title}</h2>
-            <p style={{ fontSize: 14, color: "rgba(255,255,255,.35)", marginBottom: 40 }}>{t.checklist.sub}</p>
-          </R>
-          <R delay={.08}>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              {t.checklist.items.map((item, i) => (
-                <button key={item} onClick={() => { const c = [...checks]; c[i] = !c[i]; setChecks(c); }}
-                  style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 0", cursor: "pointer", textAlign: "left", background: "none", border: "none", borderBottom: "1px solid rgba(255,255,255,.07)", fontFamily: "inherit", width: "100%" }}>
-                  <div style={{ width: 22, height: 22, border: `1.5px solid ${checks[i] ? B : "rgba(255,255,255,.2)"}`, background: checks[i] ? B : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transition: "all .2s" }}>
-                    {checks[i] && <span style={{ color: "#fff", fontSize: 11, fontWeight: 700 }}>✓</span>}
-                  </div>
-                  <span style={{ fontSize: 14, color: checks[i] ? "#fff" : "rgba(255,255,255,.5)", fontWeight: checks[i] ? 500 : 400, transition: "color .2s" }}>{item}</span>
-                </button>
-              ))}
-            </div>
-          </R>
-          <R delay={.14}>
-            <div style={{ marginTop: 32, padding: "24px", background: tier.bg, borderLeft: `3px solid ${tier.color}`, display: "flex", gap: 20, alignItems: "center" }}>
-              <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 40, fontWeight: 700, color: tier.color, lineHeight: 1 }}>{score}/6</span>
-              <p style={{ fontSize: 14, color: "rgba(255,255,255,.55)", lineHeight: 1.6 }}>{t.checklist.result[tier.level]}</p>
-            </div>
-          </R>
-          {score < 5 && (
-            <R delay={.2}>
-              <div style={{ marginTop: 20 }}>
-                <button onClick={() => router.push(`/${lang}/kontakt`)}
-                  style={{ background: B, border: "none", padding: "13px 28px", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", letterSpacing: ".04em", transition: "background .2s" }}
-                  onMouseOver={(e) => (e.currentTarget.style.background = BD)}
-                  onFocus={(e) => (e.currentTarget.style.background = BD)}
-                  onMouseOut={(e) => (e.currentTarget.style.background = B)}
-                  onBlur={(e) => (e.currentTarget.style.background = B)}>
-                  {t.checklist.cta} →
-                </button>
-              </div>
-            </R>
-          )}
-        </div>
+        <InteractiveChecklist
+          tag={t.checklist.tag}
+          title={t.checklist.title}
+          sub={t.checklist.sub}
+          items={t.checklist.items}
+          result={t.checklist.result}
+          cta={t.checklist.cta}
+        />
       </section>
 
       {/* ══════════════════════════════════════
@@ -342,50 +237,20 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section style={{ padding: "100px 40px", background: "#F5F5F3" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
+          <RevealOnScroll>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24, marginBottom: 56 }}>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                   <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-                  <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.pricing.tag}</span>
+                  <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.pricing.tag}</span>
                 </div>
-                <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.pricing.title}</h2>
+                <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.pricing.title}</h2>
               </div>
               <p style={{ fontSize: 15, color: "#6B7280", lineHeight: 1.7, maxWidth: 360 }}>{t.pricing.sub}</p>
             </div>
-          </R>
+          </RevealOnScroll>
           <div className="pg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 2 }}>
-            {t.pricing.plans.map((p, i) => (
-              <R key={p.tag} delay={i * .07}>
-                <div className={`pg-card${p.featured ? " featured" : ""}`} style={{ display: "flex", flexDirection: "column" }}>
-                  <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 10, fontWeight: 500, letterSpacing: ".14em", color: p.featured ? "rgba(255,255,255,.35)" : "#9CA3AF", display: "block", marginBottom: 12 }}>{p.tag}</span>
-                  <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 24, fontWeight: 700, color: p.featured ? "#fff" : INK, marginBottom: 28, letterSpacing: "-.02em" }}>{p.name}</h3>
-                  <div style={{ marginBottom: 32 }}>
-                    <span style={{ fontSize: 12, color: p.featured ? "rgba(255,255,255,.35)" : "#9CA3AF", display: "block", marginBottom: 6 }}>{p.prefix}</span>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-                      <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 52, fontWeight: 700, color: p.featured ? "#fff" : INK, letterSpacing: "-.04em", lineHeight: 1 }}>{p.price}</span>
-                      <span style={{ fontSize: 13, color: p.featured ? "rgba(255,255,255,.3)" : "#9CA3AF" }}>{p.unit}</span>
-                    </div>
-                  </div>
-                  <div style={{ borderTop: `1px solid ${p.featured ? "rgba(255,255,255,.08)" : "#E5E7EB"}`, paddingTop: 24, flex: 1 }}>
-                    {p.features.map((f) => (
-                      <div key={f} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "9px 0", borderBottom: `1px solid ${p.featured ? "rgba(255,255,255,.05)" : "#F3F4F6"}`, fontSize: 14, color: p.featured ? "rgba(255,255,255,.7)" : "#374151" }}>
-                        <span style={{ color: p.featured ? "#10B981" : B, flexShrink: 0, fontWeight: 700, fontSize: 13, lineHeight: "1.4" }}>✓</span>
-                        {f}
-                      </div>
-                    ))}
-                  </div>
-                  <button
-                    style={{ marginTop: 28, background: p.featured ? B : "transparent", border: p.featured ? "none" : `1.5px solid ${INK}`, padding: "13px 0", color: p.featured ? "#fff" : INK, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", letterSpacing: ".05em", textTransform: "uppercase", transition: "all .2s", width: "100%" }}
-                    onMouseOver={(e) => { e.currentTarget.style.background = p.featured ? BD : INK; if (!p.featured) e.currentTarget.style.color = "#fff"; }}
-                    onFocus={(e) => { e.currentTarget.style.background = p.featured ? BD : INK; }}
-                    onMouseOut={(e) => { e.currentTarget.style.background = p.featured ? B : "transparent"; if (!p.featured) e.currentTarget.style.color = INK; }}
-                    onBlur={(e) => { e.currentTarget.style.background = p.featured ? B : "transparent"; }}
-                    onClick={() => router.push(`/${lang}/kontakt`)}>{t.pricing.getStarted}</button>
-                  <p style={{ fontSize: 11, color: p.featured ? "rgba(255,255,255,.2)" : "#9CA3AF", marginTop: 12, textAlign: "center" }}>{t.pricing.vatNote}</p>
-                </div>
-              </R>
-            ))}
+            <PricingCards plans={t.pricing.plans} getStarted={t.pricing.getStarted} vatNote={t.pricing.vatNote} />
           </div>
         </div>
       </section>
@@ -395,21 +260,21 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section style={{ background: NAVY_BG, backgroundSize: NAVY_SIZE, padding: "100px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
+          <RevealOnScroll>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
               <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-              <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.sectors.tag}</span>
+              <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.sectors.tag}</span>
             </div>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", marginBottom: 20 }}>{t.sectors.title}</h2>
-            <p style={{ fontSize: 15, color: "rgba(255,255,255,.55)", lineHeight: 1.8, maxWidth: 640, marginBottom: 56 }}>{t.sectors.intro}</p>
-          </R>
-          <R delay={.05}>
+            <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", marginBottom: 20 }}>{t.sectors.title}</h2>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,.65)", lineHeight: 1.8, maxWidth: 640, marginBottom: 56 }}>{t.sectors.intro}</p>
+          </RevealOnScroll>
+          <RevealOnScroll delay={.05}>
             <div className="sector-grid">
               {t.sectors.items.map((s) => (
                 <div key={s} className="sector-cell"><h3>{s}</h3></div>
               ))}
             </div>
-          </R>
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -418,28 +283,27 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section style={{ padding: "100px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
+          <RevealOnScroll>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
               <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-              <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.team.tag}</span>
+              <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.team.tag}</span>
             </div>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, marginBottom: 56, whiteSpace: "pre-line" }}>{t.team.title}</h2>
-          </R>
+            <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, marginBottom: 56, whiteSpace: "pre-line" }}>{t.team.title}</h2>
+          </RevealOnScroll>
           <div className="sg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 0, border: "1px solid #E5E7EB" }}>
             {t.team.members.map((m, i) => (
-              <R key={m.name} delay={i * .06}>
+              <RevealOnScroll key={m.name} delay={i * .06}>
                 <div className="hover-card" style={{ padding: "36px 28px", borderRight: i < 3 ? "1px solid #E5E7EB" : "none", textAlign: "left" }}>
                   {m.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.photo} alt={m.name} style={{ width: "100%", height: 260, objectFit: "cover", display: "block", marginBottom: 24 }} />
+                    <Image src={m.photo} alt={m.name} width={400} height={260} style={{ width: "100%", height: 260, objectFit: "cover", display: "block", marginBottom: 24 }} />
                   ) : (
-                    <div style={{ width: "100%", height: 260, background: "#F3F4F6", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24, fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 28, color: B }}>{m.img}</div>
+                    <div style={{ width: "100%", height: 260, background: "#F3F4F6", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24, fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontWeight: 700, fontSize: 28, color: B }}>{m.img}</div>
                   )}
-                  <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 17, fontWeight: 700, color: INK, marginBottom: 4 }}>{m.name}</h3>
+                  <h3 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 17, fontWeight: 700, color: INK, marginBottom: 4 }}>{m.name}</h3>
                   <p style={{ fontSize: 12, fontWeight: 600, color: B, marginBottom: 12, letterSpacing: ".04em", textTransform: "uppercase" }}>{m.role}</p>
                   <p style={{ fontSize: 13, lineHeight: 1.65, color: "#6B7280" }}>{m.desc}</p>
                 </div>
-              </R>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -450,14 +314,13 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section style={{ background: "#fff", borderTop: "1px solid #E5E7EB", padding: "80px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(26px,3.5vw,44px)", fontWeight: 700, color: INK, lineHeight: 1.05, letterSpacing: "-.03em", whiteSpace: "pre-line", maxWidth: 760, margin: "0 auto 44px", textAlign: "center" }}>{t.partners.title}</h2>
-          </R>
+          <RevealOnScroll>
+            <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(26px,3.5vw,44px)", fontWeight: 700, color: INK, lineHeight: 1.05, letterSpacing: "-.03em", whiteSpace: "pre-line", maxWidth: 760, margin: "0 auto 44px", textAlign: "center" }}>{t.partners.title}</h2>
+          </RevealOnScroll>
           <div className="logo-wall">
             {[...PARTNER_LOGOS, ...TECH_LOGOS].map((l) => (
-              // eslint-disable-next-line @next/next/no-img-element
               <div className="logo-wall-item" key={l.alt}>
-                <img src={l.src} alt={l.alt} loading="lazy" />
+                <Image src={l.src} alt={l.alt} width={210} height={60} style={{ maxHeight: 60, maxWidth: 210, width: "auto", objectFit: "contain" }} loading="lazy" />
               </div>
             ))}
           </div>
@@ -469,21 +332,20 @@ export default function Home() {
       ══════════════════════════════════════ */}
       <section style={{ background: "#F5F5F3", borderTop: "1px solid #E5E7EB", padding: "80px 40px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <R>
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(26px,3.5vw,44px)", fontWeight: 700, color: INK, lineHeight: 1.05, letterSpacing: "-.03em", margin: "0 auto 44px", textAlign: "center" }}>{t.partners.ourPartners}</h2>
-          </R>
-          <R delay={.05}>
+          <RevealOnScroll>
+            <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(26px,3.5vw,44px)", fontWeight: 700, color: INK, lineHeight: 1.05, letterSpacing: "-.03em", margin: "0 auto 44px", textAlign: "center" }}>{t.partners.ourPartners}</h2>
+          </RevealOnScroll>
+          <RevealOnScroll delay={.05}>
             <div className="partner-grid">
               {PARTNERS.map((p) => (
                 <div key={p.name} className={`partner-card${p.fill ? " fill" : ""}${p.logo ? "" : " empty"}`}>
                   {p.logo && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.logo} alt={p.name} loading="lazy" />
+                    <Image src={p.logo} alt={p.name} width={190} height={60} style={{ maxHeight: 60, maxWidth: 190, width: "auto", objectFit: "contain" }} loading="lazy" />
                   )}
                 </div>
               ))}
             </div>
-          </R>
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -495,27 +357,27 @@ export default function Home() {
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div className="hp" style={{ display: "flex", gap: 80, alignItems: "center" }}>
             <div style={{ flex: "0 0 44%", minWidth: 280 }}>
-              <R>
+              <RevealOnScroll>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
                   <Image src="/hqq.webp" alt="" width={400} height={500} style={{ width: "100%", display: "block", gridRow: "1/3", height: "100%", objectFit: "cover" }} />
                   <Image src="/digitalisation.webp" alt="" width={400} height={240} style={{ width: "100%", display: "block", height: 240, objectFit: "cover" }} />
                   <div style={{ background: B, padding: "28px 20px", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 44, fontWeight: 700, color: "#fff", lineHeight: 1 }}>{t.help.exp.n}</span>
+                    <span style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 44, fontWeight: 700, color: "#fff", lineHeight: 1 }}>{t.help.exp.n}</span>
                     <span style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,.65)", textAlign: "center", lineHeight: 1.4 }}>{t.help.exp.l}</span>
                   </div>
                 </div>
-              </R>
+              </RevealOnScroll>
             </div>
             <div style={{ flex: 1 }}>
-              <R>
+              <RevealOnScroll>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                   <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-                  <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.help.tag}</span>
+                  <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.help.tag}</span>
                 </div>
-                <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, marginBottom: 20, whiteSpace: "pre-line" }}>{t.help.title}</h2>
+                <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: INK, letterSpacing: "-.03em", lineHeight: 1.05, marginBottom: 20, whiteSpace: "pre-line" }}>{t.help.title}</h2>
                 <p style={{ fontSize: 16, lineHeight: 1.8, color: "#6B7280", marginBottom: 36 }}>{t.help.p}</p>
-              </R>
-              <R delay={.08}>
+              </RevealOnScroll>
+              <RevealOnScroll delay={.08}>
                 <div style={{ display: "flex", gap: 2, flexWrap: "wrap", marginBottom: 16 }}>
                   {[
                     { label: t.help.phone.label, value: t.help.phone.value, icon: <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.35a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.75.32 1.54.55 2.35.68A2 2 0 0122 16.92z"/> },
@@ -526,17 +388,19 @@ export default function Home() {
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.5">{item.icon}</svg>
                       </div>
                       <div>
-                        <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 10, fontWeight: 500, letterSpacing: ".1em", color: "#9CA3AF", textTransform: "uppercase", marginBottom: 4 }}>{item.label}</div>
+                        <div style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 10, fontWeight: 500, letterSpacing: ".1em", color: "#9CA3AF", textTransform: "uppercase", marginBottom: 4 }}>{item.label}</div>
                         <div style={{ fontSize: 15, fontWeight: 700, color: INK }}>{item.value}</div>
                       </div>
                     </div>
                   ))}
                 </div>
-              </R>
+              </RevealOnScroll>
             </div>
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* ══════════════════════════════════════
           FOOTER
@@ -546,16 +410,15 @@ export default function Home() {
           <div className="fb" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 56, marginBottom: 56 }}>
             <div>
               <div style={{ marginBottom: 20, display: "flex", alignItems: "center", gap: 10 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/logo-mark-dark.png" alt="" style={{ height: 32, width: "auto", display: "block" }} />
-                <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", letterSpacing: "-.01em" }}>
+                <Image src="/brand/logo-mark-dark.png" alt="Jerumed Nexus" width={32} height={20} style={{ height: 32, width: "auto", display: "block" }} />
+                <span style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", letterSpacing: "-.01em" }}>
                   jerumed<span style={{ color: B }}>nexus</span>
                 </span>
               </div>
-              <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.75, maxWidth: 280 }}>{t.footer.desc}</p>
+              <p style={{ fontSize: 14, color: "#9CA3AF", lineHeight: 1.75, maxWidth: 280 }}>{t.footer.desc}</p>
               <div style={{ display: "flex", gap: 2, marginTop: 24 }}>
                 {["f","in","𝕏","▶"].map((s) => (
-                  <div key={s} style={{ width: 32, height: 32, background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.07)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#6B7280", cursor: "pointer" }}>{s}</div>
+                  <div key={s} style={{ width: 44, height: 44, background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.07)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, color: "#6B7280", cursor: "pointer" }}>{s}</div>
                 ))}
               </div>
             </div>
@@ -567,19 +430,19 @@ export default function Home() {
               ];
               return (
                 <div key={t.footer.cols[ci]}>
-                  <h4 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 20, letterSpacing: ".06em", textTransform: "uppercase" }}>{t.footer.cols[ci]}</h4>
-                  {links.map((l, i) => <a key={l} href={footerUrls[ci]?.[i] ?? "#"} className="ft-l">{l}</a>)}
+                  <p style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 20, letterSpacing: ".06em", textTransform: "uppercase" }}>{t.footer.cols[ci]}</p>
+                  {links.map((l, i) => <Link key={l} href={footerUrls[ci]?.[i] ?? "#"} className="ft-l" style={{ padding: "8px 0", display: "inline-block" }}>{l}</Link>)}
                 </div>
               );
             })}
           </div>
           <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 24 }}>
             <div className="ft-bot" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-              <p style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#374151", letterSpacing: ".04em" }}>{t.footer.copy}</p>
+              <p style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#9CA3AF", letterSpacing: ".04em" }}>{t.footer.copy}</p>
               <div style={{ display: "flex", gap: 24 }}>
                 {t.footer.legal.map((l, i) => {
                   const legalUrls = [`/${lang}/datenschutz`,`/${lang}/datenschutz`,`/${lang}/impressum`,`/${lang}/impressum`];
-                  return <a key={l} href={legalUrls[i] ?? "#"} style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#374151", textDecoration: "none", letterSpacing: ".04em" }}>{l}</a>;
+                  return <Link key={l} href={legalUrls[i] ?? "#"} style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#9CA3AF", textDecoration: "none", letterSpacing: ".04em", padding: "8px 0", display: "inline-block" }}>{l}</Link>;
                 })}
               </div>
             </div>

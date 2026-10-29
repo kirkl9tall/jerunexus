@@ -31,7 +31,16 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, phone, company, message }),
       });
-      setState(res.ok ? "sent" : "error");
+      if (res.ok) {
+        setState("sent");
+        // GA4 conversion tracking
+        if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+          (window as any).gtag("event", "submit_contact_form", { form_id: "contact_form", form_name: "Contact Form" });
+          (window as any).gtag("event", "generate_lead", { currency: "CHF", value: 0 });
+        }
+      } else {
+        setState("error");
+      }
     } catch {
       setState("error");
     }
@@ -72,12 +81,22 @@ export default function ContactPage() {
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, marginBottom: 2 }}>
                 {[
-                  { label: t.help.phone.label, value: t.help.phone.value },
-                  { label: t.help.email.label, value: t.help.email.value },
+                  { label: t.help.phone.label, value: t.help.phone.value, type: "phone" },
+                  { label: t.help.email.label, value: t.help.email.value, type: "email" },
                 ].map((item) => (
                   <div key={item.label} style={{ padding: "22px 24px", border: "1px solid #E5E7EB", background: "#F5F5F3" }}>
                     <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 10, fontWeight: 500, letterSpacing: ".12em", color: "#9CA3AF", textTransform: "uppercase", marginBottom: 6 }}>{item.label}</div>
-                    <div style={{ fontSize: 18, fontWeight: 700, color: INK, fontFamily: "'Space Grotesk',sans-serif" }}>{item.value}</div>
+                    <a 
+                      href={item.type === "phone" ? `tel:${item.value.replace(/\s+/g, '')}` : `mailto:${item.value}`}
+                      onClick={() => {
+                        if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+                          (window as any).gtag("event", item.type === "phone" ? "click_phone_call" : "click_email");
+                        }
+                      }}
+                      style={{ display: "block", fontSize: 18, fontWeight: 700, color: INK, fontFamily: "'Space Grotesk',sans-serif", textDecoration: "none" }}
+                    >
+                      {item.value}
+                    </a>
                   </div>
                 ))}
               </div>

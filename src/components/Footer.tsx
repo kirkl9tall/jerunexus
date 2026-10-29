@@ -1,5 +1,6 @@
 "use client";
 import { useParams } from "next/navigation";
+import Image from "next/image";
 import { getDictionary } from "@/lib/translations";
 
 export default function Footer() {
@@ -19,39 +20,49 @@ export default function Footer() {
   return (
     <footer className="navy-hero" style={{ padding: "72px 40px 36px" }}>
       <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-        <div className="fb" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 56, marginBottom: 56 }}>
+        <div className="fb" style={{ display: "grid", gridTemplateColumns: "1.8fr 1fr 1fr 1fr 1.2fr", gap: 40, marginBottom: 56 }}>
           <div>
             <a href={`/${lang}`} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20, textDecoration: "none" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/logo-mark-dark.png" alt="" style={{ height: 32, width: "auto", display: "block" }} />
-              <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", letterSpacing: "-.01em" }}>
+              <Image src="/brand/logo-mark-dark.png" alt="Jerumed Nexus" width={50} height={32} style={{ height: 32, width: "auto", display: "block" }} />
+              <span style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", letterSpacing: "-.01em" }}>
                 jerumed<span style={{ color: "#2563EB" }}>nexus</span>
               </span>
             </a>
-            <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.75, maxWidth: 280 }}>{t.footer.desc}</p>
+            <p style={{ fontSize: 14, color: "#9CA3AF", lineHeight: 1.75, maxWidth: 280 }}>{t.footer.desc}</p>
             <div style={{ display: "flex", gap: 2, marginTop: 24 }}>
               {["f","in","𝕏","▶"].map((s) => (
-                <div key={s} style={{ width: 32, height: 32, background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.07)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#6B7280", cursor: "pointer" }}>{s}</div>
+                <div key={s} style={{ width: 32, height: 32, background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.07)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#9CA3AF", cursor: "pointer" }}>{s}</div>
               ))}
             </div>
           </div>
 
           {t.footer.cols.map((col, ci) => (
             <div key={col}>
-              <h4 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 20, letterSpacing: ".06em", textTransform: "uppercase" }}>{col}</h4>
+              <p style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 20, letterSpacing: ".06em", textTransform: "uppercase" }}>{col}</p>
               {[t.footer.l1, t.footer.l2, t.footer.l3][ci]?.map((label, i) => (
                 <a key={label} href={colLinks[ci]?.[i] ?? "#"} className="ft-l">{label}</a>
               ))}
             </div>
           ))}
+
+          <div>
+            <p style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 20, letterSpacing: ".06em", textTransform: "uppercase" }}>Praxen Netzwerk</p>
+            <a href="https://praxen-jerumed.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Praxen Jerumed</a>
+            <a href="https://hausarztpraxis-duebendorf.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Hausarzt Dübendorf</a>
+            <a href="https://hausarztpraxis-winterthur.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Hausarzt Winterthur</a>
+            <a href="https://praxis-altstetten.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Hausarzt Altstetten</a>
+            <a href="https://praxis-seefeld.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Hausarzt Seefeld</a>
+            <a href="https://spitex-jerumed.ch" target="_blank" rel="noopener noreferrer" className="ft-l">Spitex Jerumed</a>
+            <a href="https://www.med-esthec.ch" target="_blank" rel="noopener noreferrer" className="ft-l">MedEsthec Zürich</a>
+          </div>
         </div>
 
         <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 24 }}>
           <div className="ft-bot" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-            <p style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#374151", letterSpacing: ".04em" }}>{t.footer.copy}</p>
+            <p style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#9CA3AF", letterSpacing: ".04em" }}>{t.footer.copy}</p>
             <div style={{ display: "flex", gap: 24 }}>
               {t.footer.legal.map((label, i) => (
-                <a key={label} href={legalLinks[i] ?? "#"} style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#374151", textDecoration: "none", letterSpacing: ".04em" }}>{label}</a>
+                <a key={label} href={legalLinks[i] ?? "#"} style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: "#9CA3AF", textDecoration: "none", letterSpacing: ".04em" }}>{label}</a>
               ))}
             </div>
           </div>

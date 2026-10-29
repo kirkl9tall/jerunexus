@@ -1,6 +1,7 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 type ShellDict = {
   portal: string;
@@ -140,8 +141,7 @@ export default function PortalShell({ user, lang, t, items, rootHref = "/portal"
       <aside className="p-side">
         <div className="p-side-brand">
           <a href="/" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-mark.png" alt="" style={{ height: 26, width: "auto", display: "block" }} />
+            <Image src="/brand/logo-mark.png" alt="" width={40} height={26} style={{ height: 26, width: "auto", display: "block" }} />
             <span style={{ fontFamily: "'Libre Franklin',sans-serif", fontWeight: 800, fontSize: 17, color: "var(--ink)", letterSpacing: "-.01em" }}>
               jerumed<span style={{ color: "var(--green)" }}>nexus</span>
             </span>
@@ -179,7 +179,7 @@ export default function PortalShell({ user, lang, t, items, rootHref = "/portal"
               <div style={{ fontSize: 11, color: "var(--gray)" }}>{user.email}</div>
             </div>
             {user.avatarUrl ? (
-              <img src={user.avatarUrl} alt="" style={{ width: 38, height: 38, objectFit: "cover", borderRadius: "50%" }} />
+              <Image src={user.avatarUrl} alt="" width={38} height={38} style={{ width: 38, height: 38, objectFit: "cover", borderRadius: "50%" }} unoptimized />
             ) : (
               <div style={{ width: 38, height: 38, borderRadius: "50%", background: "var(--green)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700 }}>
                 {initials}

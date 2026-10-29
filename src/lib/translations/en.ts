@@ -4,8 +4,8 @@ export const en = {
   langFull: "English",
 
   nav: {
-    items: ["Home","Services","About","Reviews","Pricing","Contact"],
-    links: ["/","leistungen","ueber-uns","technologie","preise","kontakt"],
+    items: ["Home","Services","About","Case Studies","Pricing","Contact"],
+    links: ["/","leistungen","ueber-uns","fallstudien","preise","kontakt"],
     cta: "Get Started / Login",
     portal: "Go to portal",
     settings: "Settings",

@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+/* Google Fonts are self-hosted via next/font in layout.tsx — no external
+   @import needed. The font CSS variables (--font-inter, --font-space,
+   --font-mono) are set on <html> automatically by Next.js. */
 
 :root {
   --ink:    #0A0A0A;
@@ -17,7 +19,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-inter, 'Inter'), system-ui, sans-serif;
   background: #fff;
   color: #0A0A0A;
   -webkit-font-smoothing: antialiased;
