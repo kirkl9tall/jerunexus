@@ -1,5 +1,6 @@
 import { redirect, permanentRedirect } from 'next/navigation';
 import { cookies } from 'next/headers';
+import { locales, type Locale } from '@/lib/translations';
 
 /** 
  * Send visitors to their last-chosen language (persisted by LocalePersist).
@@ -8,7 +9,7 @@ import { cookies } from 'next/headers';
  */
 export default function RootPage() {
   const cookieLocale = cookies().get('jn_locale')?.value;
-  if (cookieLocale) {
+  if (cookieLocale && locales.includes(cookieLocale as Locale)) {
     redirect(`/${cookieLocale}`);
   } else {
     permanentRedirect('/de-CH');

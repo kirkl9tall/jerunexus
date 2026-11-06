@@ -11,9 +11,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn
+    title: { absolute: isEn
       ? "Medical Practice IT & Support Zurich | Jerumed Nexus"
-      : "Praxis-IT & IT-Support für Arztpraxen in Zürich | Jerumed Nexus",
+      : "Praxis-IT & IT-Support für Arztpraxen in Zürich | Jerumed Nexus" },
     description: isEn
       ? "Dedicated healthcare IT support for medical practices in Zurich. On-site rapid response, EMR integration, FMH IT-Grundschutz compliance and secure Swiss networks."
       : "Spezialisierter IT-Support & Praxis-IT für Zürcher Arztpraxen. Schneller Vor-Ort-Service, tomedo & Axenita Integration, FMH IT-Grundschutz und nDSG-Sicherheit in Zürich.",

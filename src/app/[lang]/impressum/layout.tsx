@@ -5,7 +5,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn ? "Legal Notice & Impressum | Jerumed Nexus" : "Impressum | Jerumed Nexus",
+    title: { absolute: isEn ? "Legal Notice & Impressum | Jerumed Nexus" : "Impressum | Jerumed Nexus" },
     description: isEn
       ? "Legal information and company details for Jerumed Nexus in Switzerland."
       : "Rechtliche Hinweise und Angaben gemäss Schweizer Recht für Jerumed Nexus.",

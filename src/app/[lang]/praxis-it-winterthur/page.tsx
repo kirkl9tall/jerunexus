@@ -10,9 +10,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn
+    title: { absolute: isEn
       ? "Medical Practice IT Support Winterthur | Jerumed Nexus"
-      : "Praxis-IT & IT-Support für Arztpraxen in Winterthur | Jerumed Nexus",
+      : "Praxis-IT & IT-Support für Arztpraxen in Winterthur | Jerumed Nexus" },
     description: isEn
       ? "Specialized healthcare IT support for medical practices in Winterthur. On-site assistance, practice software (tomedo, Axenita), in-house lab integration, and FMH IT compliance."
       : "IT-Support & Praxis-IT für Arztpraxen in Winterthur. Schneller Vor-Ort-Service, Praxissoftware (tomedo, Axenita), Praxislabor-Anbindung und FMH IT-Grundschutz in Winterthur.",

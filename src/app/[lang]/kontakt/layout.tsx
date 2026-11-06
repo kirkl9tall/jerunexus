@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn ? "Contact & Live Support | Jerumed Nexus" : "Kontakt & IT-Support für Arztpraxen | Jerumed Nexus",
+    title: { absolute: isEn ? "Contact & Live Support | Jerumed Nexus" : "Kontakt & IT-Support für Arztpraxen | Jerumed Nexus" },
     description: isEn
       ? "Get in touch with Jerumed Nexus. Medical IT support, practice consultation, hotline: +41 44 50 56 207."
       : "Kontaktieren Sie Jerumed Nexus: Persönlicher IT-Support für Arztpraxen in Zürich und der Schweiz. Hotline: +41 44 50 56 207.",

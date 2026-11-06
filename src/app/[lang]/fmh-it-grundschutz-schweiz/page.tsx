@@ -10,9 +10,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn
+    title: { absolute: isEn
       ? "FMH IT-Grundschutz Audit & nDSG Compliance Switzerland | Jerumed Nexus"
-      : "FMH IT-Grundschutz & nDSG Audit für Arztpraxen | Jerumed Nexus",
+      : "FMH IT-Grundschutz & nDSG Audit für Arztpraxen | Jerumed Nexus" },
     description: isEn
       ? "Specialized FMH IT-Grundschutz security audits (D1/D2/D3) and nDSG data protection compliance for medical practices and clinics in Switzerland."
       : "Strukturiertes FMH IT-Grundschutz Audit (Stufen D1–D3) und nDSG-Konformitätsprüfung für Schweizer Arztpraxen. Haftungssicher, EQUAM-konform, Schweizer Hosting.",

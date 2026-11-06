@@ -423,14 +423,14 @@ export const deCH = {
     impressum: {
       title:"Impressum",
       company:"Jerumed Nexus",
-      address:"[Adresse wird ergänzt]",
+      address:"Schweizweiter IT-Vor-Ort-Service & Remote-Betreuung (Einsatzgebiet: Zürich, Winterthur & Deutschschweiz)",
       email:"support@jerumed-nexus.ch",
       phone:"+41 44 50 56 207",
     },
     datenschutz: {
-      title:"Datenschutzerklärung",
-      intro:"Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. In dieser Datenschutzerklärung informieren wir Sie über die Verarbeitung personenbezogener Daten bei der Nutzung unserer Website.",
-      note:"Diese Seite wird noch vervollständigt.",
+      title:"Datenschutzerklärung (nDSG)",
+      intro:"Der Schutz Ihrer persönlichen Daten und die Wahrung des Berufsgeheimnisses im Schweizer Gesundheitswesen haben für Jerumed Nexus oberste Priorität. Die Datenbearbeitung erfolgt in strikter Übereinstimmung mit dem revidierten Schweizer Datenschutzgesetz (nDSG).",
+      note:"Sämtliche Web- und Supportsysteme werden ausschliesslich in Schweizer ISO-27001 zertifizierten Rechenzentren (Infomaniak Schweiz) betrieben. Kontaktdaten werden vertraulich behandelt und zu keinem Zeitpunkt an unbefugte Dritte weitergegeben.",
     },
   },
 

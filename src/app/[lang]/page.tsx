@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getDictionary } from "@/lib/translations";
+import { getDictionary, locales } from "@/lib/translations";
 import Navbar from "@/components/Navbar";
 import RevealOnScroll from "@/components/home/RevealOnScroll";
 import StatValue from "@/components/home/AnimatedCounter";
@@ -70,9 +71,12 @@ const SVG_ICONS = [
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
+  if (!locales.includes(lang as any)) {
+    notFound();
+  }
   const isEn = lang === "en";
   return {
-    title: isEn ? "Jerumed Nexus | IT Solutions for Healthcare" : "IT-Support & Services für Arztpraxen in der Schweiz | Jerumed Nexus",
+    title: { absolute: isEn ? "Jerumed Nexus | IT Solutions for Healthcare" : "IT-Support & Services für Arztpraxen in der Schweiz | Jerumed Nexus" },
     description: isEn
       ? "Professional IT services for medical practices in Switzerland. Cybersecurity, network, EMR integration, lab middleware and managed IT."
       : "Premium IT-Support für Schweizer Arztpraxen: FMH IT-Grundschutz, tomedo & Axenita Integration, Praxissoftware & nDSG-konforme IT.",
@@ -89,6 +93,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
+  if (!locales.includes(lang as any)) {
+    notFound();
+  }
   const t = getDictionary(lang);
 
   return (
@@ -104,7 +111,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section id="hero" className="hero-bg">
         {/* IT photo — full bleed background (Next.js Image for LCP optimization) */}
         <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none" }}>
-          <Image src="/hqq.webp" alt="" fill sizes="100vw" priority style={{ objectFit: "cover", objectPosition: "center" }} />
+          <Image src="/hqq.webp" alt={lang === "en" ? "Medical practice IT infrastructure and workstation support in Switzerland" : "IT-Infrastruktur und Arbeitsplatz-Support für Schweizer Arztpraxen"} fill sizes="100vw" priority style={{ objectFit: "cover", objectPosition: "center" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(10,10,10,.75) 0%, rgba(10,10,10,.6) 60%, rgba(10,10,10,.85) 100%)" }} />
         </div>
 
@@ -117,15 +124,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
 
           {/* Headline — massive */}
-          <h1 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(60px,10vw,130px)", fontWeight: 700, color: "#fff", lineHeight: .92, letterSpacing: "-.04em", marginBottom: 40, maxWidth: 900 }}>
-            {t.hero.h1}
-            <span style={{ color: B }}>.</span>
+          <h1 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(50px,8vw,110px)", fontWeight: 700, color: "#fff", lineHeight: .95, letterSpacing: "-.04em", marginBottom: 32, maxWidth: 1050 }}>
+            {t.hero.h1}{" "}
+            <span style={{ display: "block", fontSize: "clamp(28px,4.5vw,56px)", fontWeight: 600, color: "rgba(255,255,255,0.9)", letterSpacing: "-.02em", marginTop: 12 }}>
+              {t.hero.post}
+              <span style={{ color: B }}>.</span>
+            </span>
           </h1>
 
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 32 }}>
             <div>
-              <p style={{ fontSize: "clamp(15px,1.6vw,18px)", color: "#fff", maxWidth: 520, lineHeight: 1.7, marginBottom: 36 }}>
-                {t.hero.post} — {t.hero.p}
+              <p style={{ fontSize: "clamp(15px,1.6vw,18px)", color: "#fff", maxWidth: 580, lineHeight: 1.7, marginBottom: 36 }}>
+                {t.hero.p}
               </p>
               <HeroButtons btn1={t.hero.btn1} btn2={t.hero.btn2} />
             </div>
@@ -168,7 +178,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section id="about" style={{ position: "relative", minHeight: "80vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
         {/* Background image — full bleed (Next.js Image for optimization) */}
         <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <Image src="/digitalisation.webp" alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center" }} />
+          <Image src="/digitalisation.webp" alt={lang === "en" ? "Digital healthcare transformation and medical network security" : "Digitale Transformation und Vernetzung im Schweizer Gesundheitswesen"} fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.75) 55%, rgba(10,10,10,.4) 100%)" }} />
         </div>
 
@@ -379,8 +389,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div style={{ flex: "0 0 44%", minWidth: 280 }}>
               <RevealOnScroll>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-                  <Image src="/hqq.webp" alt="" width={400} height={500} style={{ width: "100%", display: "block", gridRow: "1/3", height: "100%", objectFit: "cover" }} />
-                  <Image src="/digitalisation.webp" alt="" width={400} height={240} style={{ width: "100%", display: "block", height: 240, objectFit: "cover" }} />
+                  <Image src="/hqq.webp" alt={lang === "en" ? "Jerumed Nexus healthcare IT technician maintaining medical systems" : "Jerumed Nexus IT-Spezialist bei der Betreuung medizintechnischer Systeme"} width={400} height={500} style={{ width: "100%", display: "block", gridRow: "1/3", height: "100%", objectFit: "cover" }} />
+                  <Image src="/digitalisation.webp" alt={lang === "en" ? "Modern medical practice digitalization and cloud infrastructure" : "Moderne und sichere Arbeitsplatz-Digitalisierung in der Arztpraxis"} width={400} height={240} style={{ width: "100%", display: "block", height: 240, objectFit: "cover" }} />
                   <div style={{ background: B, padding: "28px 20px", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 6 }}>
                     <span style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: 44, fontWeight: 700, color: "#fff", lineHeight: 1 }}>{t.help.exp.n}</span>
                     <span style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,.65)", textAlign: "center", lineHeight: 1.4 }}>{t.help.exp.l}</span>

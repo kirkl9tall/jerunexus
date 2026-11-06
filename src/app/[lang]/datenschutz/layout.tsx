@@ -5,7 +5,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn ? "Privacy Policy (nDSG / GDPR) | Jerumed Nexus" : "Datenschutzerklärung (nDSG) | Jerumed Nexus",
+    title: { absolute: isEn ? "Privacy Policy (nDSG / GDPR) | Jerumed Nexus" : "Datenschutzerklärung (nDSG) | Jerumed Nexus" },
     description: isEn
       ? "Information on data protection and processing in accordance with the Swiss Data Protection Act (nDSG)."
       : "Informationen zum Datenschutz und zur Datenverarbeitung gemäss dem neuen Schweizer Datenschutzgesetz (nDSG).",

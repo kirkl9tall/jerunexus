@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn ? "About Jerumed Nexus | Healthcare IT Partner Switzerland" : "Über Jerumed Nexus | Spezialisierter IT-Partner für Schweizer Praxen",
+    title: { absolute: isEn ? "About Jerumed Nexus | Healthcare IT Partner Switzerland" : "Über Jerumed Nexus | Spezialisierter IT-Partner für Schweizer Praxen" },
     description: isEn
       ? "Learn more about Jerumed Nexus: our healthcare IT team, our experience with Swiss medical practices, and our mission."
       : "Erfahren Sie mehr über Jerumed Nexus: Unser Team für Medizin-IT, Praxiserfahrung in der Schweiz, FMH IT-Grundschutz und nDSG.",

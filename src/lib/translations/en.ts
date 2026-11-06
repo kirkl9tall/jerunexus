@@ -416,8 +416,8 @@ export const en = {
         ],
       },
     },
-    impressum: { title:"Imprint", company:"Jerumed Nexus", address:"[Address to be added]", email:"support@jerumed-nexus.ch", phone:"+41 44 50 56 207" },
-    datenschutz: { title:"Privacy Policy", intro:"Protecting your personal data is important to us. This privacy policy informs you about how we process personal data when you use our website.", note:"This page is being finalized." },
+    impressum: { title:"Imprint", company:"Jerumed Nexus", address:"Switzerland-wide On-Site IT Services & Remote Operations (Coverage: Zurich, Winterthur & German-speaking Switzerland)", email:"support@jerumed-nexus.ch", phone:"+41 44 50 56 207" },
+    datenschutz: { title:"Privacy Policy (nDSG / GDPR)", intro:"Protecting your personal data and upholding medical confidentiality in the Swiss healthcare sector is our highest priority. All data processing strictly complies with the Swiss Federal Act on Data Protection (nDSG).", note:"All web and operational services are hosted exclusively in Swiss ISO-27001 certified data centers. Inquiries and practice records are kept strictly confidential and never shared with unauthorized third parties." },
   },
 
   servicePages: {

@@ -5,7 +5,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn ? "Technology Stack & Medical Integrations | Jerumed Nexus" : "Technologie & Medizintechnik-Integration | Jerumed Nexus",
+    title: { absolute: isEn ? "Technology Stack & Medical Integrations | Jerumed Nexus" : "Technologie & Medizintechnik-Integration | Jerumed Nexus" },
     description: isEn
       ? "Our technology stack for healthcare: HL7, ASTM, tomedo, Swiss Cloud, WireGuard, and OPNsense firewall security."
       : "Unser Technologiestack für Arztpraxen: HL7, ASTM, tomedo, Swiss Cloud, WireGuard VPN und OPNsense für höchste Ausfallsicherheit.",

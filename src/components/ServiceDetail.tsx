@@ -45,7 +45,7 @@ export default function ServiceDetail() {
                 <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(20px,2.2vw,26px)", fontWeight: 700, color: INK, letterSpacing: "-.02em", lineHeight: 1.15 }}>{sec.t}</h2>
               </div>
               <div>
-                {sec.p && <p style={{ fontSize: 16, lineHeight: 1.85, color: "#6B7280", marginBottom: sec.items ? 28 : 0, maxWidth: 720 }}>{sec.p}</p>}
+                {sec.p && <p style={{ fontSize: 16, lineHeight: 1.85, color: "#6B7280", marginBottom: sec.items ? 28 : 0, maxWidth: 720, whiteSpace: "pre-line" }}>{sec.p}</p>}
                 {sec.items && (
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "12px 36px" }}>
                     {sec.items.map((item) => (

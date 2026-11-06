@@ -10,9 +10,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isEn = lang === "en";
 
   return {
-    title: isEn
+    title: { absolute: isEn
       ? "tomedo Support & Medical Practice Software Switzerland | Jerumed Nexus"
-      : "tomedo Support & Praxissoftware Schweiz | Jerumed Nexus",
+      : "tomedo Support & Praxissoftware Schweiz | Jerumed Nexus" },
     description: isEn
       ? "Certified tomedo support and integration partner in Switzerland. Mac server architecture, Tarmed/Tardoc billing, lab interfaces (HL7), and seamless data migration."
       : "Zertifizierter tomedo Support & Praxissoftware-Integration in der Schweiz. Apple macOS Server-Infrastruktur, Tarmed & Tardoc Abrechnung, Labor HL7 und Vor-Ort-Betreuung.",

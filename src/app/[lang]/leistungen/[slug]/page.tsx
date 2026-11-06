@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import ServiceDetail from "@/components/ServiceDetail";
 import { getDictionary } from "@/lib/translations";
 
@@ -12,15 +13,22 @@ export function generateStaticParams() {
   return SLUGS.map((slug) => ({ slug }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
+  if (!SLUGS.includes(slug)) {
+    notFound();
+  }
   const t = getDictionary(lang);
-  const page = (t.servicePages as Record<string, { title: string; heroSub: string } | undefined>)[slug];
-  const title = page?.title ?? t.services.tag;
-  const description = page?.heroSub ?? t.services.title.replace("\n", " ");
+  const page = (t.servicePages as Record<string, { title: string; metaTitle?: string; metaDesc?: string; heroSub: string } | undefined>)[slug];
+  const isEn = lang === "en";
+  const metaTitle = page?.metaTitle ?? (isEn ? `${page?.title ?? t.services.tag} for Swiss Medical Practices | Jerumed Nexus` : `${page?.title ?? t.services.tag} für Schweizer Arztpraxen | Jerumed Nexus`);
+  const metaDesc = page?.metaDesc ?? page?.heroSub ?? t.services.title.replace("\n", " ");
+
   return {
-    title,
-    description,
+    title: { absolute: metaTitle },
+    description: metaDesc,
     alternates: {
       canonical: `/${lang}/leistungen/${slug}`,
       languages: {
@@ -29,11 +37,28 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         "x-default": `/de-CH/leistungen/${slug}`,
       },
     },
+    openGraph: {
+      title: metaTitle,
+      description: metaDesc,
+      url: `https://jerumed-nexus.ch/${lang}/leistungen/${slug}`,
+      siteName: "Jerumed Nexus",
+      images: [
+        {
+          url: "https://jerumed-nexus.ch/brand/logo-mark-dark.png",
+          width: 1200,
+          height: 630,
+          alt: metaTitle,
+        },
+      ],
+    },
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
+  if (!SLUGS.includes(slug)) {
+    notFound();
+  }
   const t = getDictionary(lang);
   const page = (t.servicePages as Record<string, { title: string; heroSub: string } | undefined>)[slug];
   const serviceItem = t.services.items.find((s) => s.slug === slug);

@@ -5,9 +5,17 @@ import { getDictionary } from "@/lib/translations";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
+  const isEn = lang === "en";
+  const title = isEn
+    ? "Case Studies & Medical IT Success Stories | Jerumed Nexus"
+    : "Fallstudien & Praxis-IT Erfolgsgeschichten Schweiz | Jerumed Nexus";
+  const description = isEn
+    ? "Explore real-world case studies of Swiss medical practices achieving 100% nDSG compliance, zero-downtime tomedo migration, and secure IT infrastructure."
+    : "Praxisnahe Fallstudien: Wie Schweizer Arztpraxen mit Jerumed Nexus 100 % nDSG-Konformität, ausfallsichere tomedo-Migrationen und moderne Praxis-IT erreichten.";
+
   return {
-    title: lang === "en" ? "Case Studies | Medical IT Solutions" : "Fallstudien | Praxis-IT Lösungen",
-    description: lang === "en" ? "Read our case studies about how we helped medical practices in Switzerland achieve IT security, Tomedo integration, and nDSG compliance." : "Lesen Sie unsere Fallstudien darüber, wie wir Arztpraxen in der Schweiz bei IT-Sicherheit, tomedo-Integration und nDSG-Konformität geholfen haben.",
+    title: { absolute: title },
+    description,
     alternates: {
       canonical: `/${lang}/fallstudien`,
       languages: {
@@ -15,6 +23,20 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         "de-CH": "/de-CH/fallstudien",
         "en": "/en/fallstudien",
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: `https://jerumed-nexus.ch/${lang}/fallstudien`,
+      siteName: "Jerumed Nexus",
+      images: [
+        {
+          url: "https://jerumed-nexus.ch/brand/logo-mark-dark.png",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
   };
 }
@@ -53,7 +75,7 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ la
                   {cs.title}
                 </h3>
                 <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.6, flexGrow: 1, marginBottom: 24 }}>
-                  {cs.challenge.substring(0, 120)}...
+                  {cs.summary || `${cs.challenge.substring(0, 140)}...`}
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
                   {cs.techStack.map((tech) => (
