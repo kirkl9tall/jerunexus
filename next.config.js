@@ -57,6 +57,22 @@ const nextConfig = {
       }
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/:lang(de-CH|en|de-DE)/sitemap.xml',
+        destination: '/sitemap.xml',
+      },
+      {
+        source: '/sitemap_index.xml',
+        destination: '/sitemap.xml',
+      },
+      {
+        source: '/:lang(de-CH|en|de-DE)/sitemap_index.xml',
+        destination: '/sitemap.xml',
+      },
+    ];
+  },
 };
 
 // Wrapping with Sentry instruments the app and (when SENTRY_ORG/PROJECT/AUTH_TOKEN
