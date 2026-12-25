@@ -31,7 +31,7 @@ export default function LegalPage() {
             <p style={{ color: "#6B7280", marginBottom: 4 }}>
               E-Mail: <a href={"mailto:" + p.email} style={{ color: B, textDecoration: "none" }}>{p.email}</a>
             </p>
-            <p style={{ color: "#6B7280" }}>Tel: {p.phone}</p>
+            <p style={{ color: "#6B7280", marginBottom: 20 }}>Tel: {p.phone}</p>
           </div>
         </div>
       </section>
