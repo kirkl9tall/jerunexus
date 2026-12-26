@@ -15,9 +15,10 @@ export default function PageLayout({ children }: Readonly<{ children: React.Reac
   const t = getDictionary(lang);
   const showCta = !pathname.endsWith("/kontakt");
   return (
-    <div style={{ background: "#fff", color: INK, fontFamily: "'Inter',system-ui,sans-serif", overflowX: "clip" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <div style={{ background: "#fff", color: INK, fontFamily: "var(--font-inter, 'Inter'), system-ui, sans-serif", overflowX: "clip" }}>
       <Navbar />
+
+      <main>
       {children}
 
       {/* CTA before footer — hidden on the contact page itself */}
@@ -27,12 +28,12 @@ export default function PageLayout({ children }: Readonly<{ children: React.Reac
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                 <span style={{ display: "inline-block", width: 24, height: 1, background: B }} />
-                <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.finalCta.tag}</span>
+                <span style={{ fontFamily: "var(--font-mono, 'DM Mono'), monospace", fontSize: 11, color: B, letterSpacing: ".14em", textTransform: "uppercase" }}>{t.finalCta.tag}</span>
               </div>
-              <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.finalCta.title}</h2>
+              <h2 style={{ fontFamily: "var(--font-space, 'Space Grotesk'), sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 700, color: "#fff", letterSpacing: "-.03em", lineHeight: 1.05, whiteSpace: "pre-line" }}>{t.finalCta.title}</h2>
             </div>
             <a href={`/${lang}/kontakt`}
-              style={{ background: B, padding: "15px 36px", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "'Inter',sans-serif", textDecoration: "none", letterSpacing: ".04em", transition: "background .2s", display: "inline-block" }}
+              style={{ background: B, padding: "15px 36px", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-inter, 'Inter'), sans-serif", textDecoration: "none", letterSpacing: ".04em", transition: "background .2s", display: "inline-block" }}
               onMouseOver={(e) => (e.currentTarget.style.background = BD)}
               onFocus={(e) => (e.currentTarget.style.background = BD)}
               onMouseOut={(e) => (e.currentTarget.style.background = B)}
@@ -42,6 +43,7 @@ export default function PageLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </section>
       )}
+      </main>
 
       <Footer />
     </div>

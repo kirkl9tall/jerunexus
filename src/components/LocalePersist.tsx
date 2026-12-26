@@ -10,9 +10,18 @@ import { useEffect } from "react";
  */
 export default function LocalePersist({ lang }: Readonly<{ lang: string }>) {
   useEffect(() => {
+    document.documentElement.lang = lang;
     const maxAge = 60 * 60 * 24 * 365; // 1 year
     document.cookie = `jn_locale=${lang};path=/;max-age=${maxAge};samesite=lax`;
     document.cookie = `jn_lang=${lang === "en" ? "en" : "de"};path=/;max-age=${maxAge};samesite=lax`;
   }, [lang]);
-  return null;
+
+  return (
+    <script
+      id="jn-lang-sync"
+      dangerouslySetInnerHTML={{
+        __html: `try{document.documentElement.lang="${lang}";}catch(e){}`,
+      }}
+    />
+  );
 }

@@ -1,0 +1,40 @@
+# Jerumed Nexus
+
+> Specialised IT partner for Swiss medical practices — secure infrastructure, medical software integration, automation and compliance.
+
+Jerumed Nexus provides professional IT services exclusively for healthcare providers in Switzerland. We handle cybersecurity, networking, server & cloud infrastructure, practice-software integration (tomedo, Vitodata, Axenita), laboratory middleware, and fully managed IT operations.
+
+## Services
+
+- [IT Security & Cybersecurity](/de-CH/leistungen/it-sicherheit): Firewalls, endpoint protection, SIEM monitoring, penetration testing and security audits for medical practices.
+- [Network Infrastructure](/de-CH/leistungen/netzwerk): LAN/WLAN design, VPN, SD-WAN and network segmentation with Cisco, Fortinet, and Sophos.
+- [Server & Cloud](/de-CH/leistungen/server-cloud): Swiss-hosted cloud infrastructure on AWS, VMware virtualisation, backup with Veeam/Acronis, disaster recovery.
+- [Practice Software Integration](/de-CH/leistungen/praxissoftware): EMR/PMS integration — tomedo, Vitodata, Axenita. HL7/FHIR interfacing and workflow automation.
+- [Laboratory Middleware](/de-CH/leistungen/labor): Lab-device connectivity with Seamaty, Locmedt, Sysmex and Roche analysers. Results integration into EMR systems.
+- [Managed IT](/de-CH/leistungen/managed-it): 24/7 monitoring, proactive maintenance, helpdesk, remote support with TeamViewer, asset management.
+
+## Company
+
+- Location: Zürich, Switzerland
+- Website: https://jerumed-nexus.ch
+- Contact email: support@jerumed-nexus.ch
+- Languages: German (de-CH, de-DE), English (en)
+
+## Pages
+
+- [Home](/de-CH)
+- [About Us](/de-CH/ueber-uns)
+- [Services](/de-CH/leistungen)
+- [Technology](/de-CH/technologie)
+- [Pricing](/de-CH/preise)
+- [Contact](/de-CH/kontakt)
+- [Privacy Policy](/de-CH/datenschutz)
+- [Imprint](/de-CH/impressum)
+
+## Technology Stack
+
+AWS, Docker, Kubernetes, Cisco, Cloudflare, Fortinet, Sophos, VMware, Veeam, Acronis, Grafana, Zabbix, 3CX, TeamViewer, Twilio, Swisscom
+
+## Partners
+
+tomedo, Fonio, Securepoint, Vitodata, Axenita, amétiq medical, Seamaty, Locmedt, Sysmex, Roche, Swisscom

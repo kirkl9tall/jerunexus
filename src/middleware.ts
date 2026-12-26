@@ -46,7 +46,9 @@ export async function middleware(req: NextRequest) {
   const isPublic = PUBLIC_PORTAL.some((p) => pathname.startsWith(p));
 
   if (!authed && !isPublic) {
-    return NextResponse.redirect(publicRedirect(req, "/portal/login"));
+    const res = NextResponse.redirect(publicRedirect(req, "/portal/login"));
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return res;
   }
   if (authed && isPublic) {
     return NextResponse.redirect(publicRedirect(req, "/portal"));

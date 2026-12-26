@@ -4,8 +4,8 @@ export const deCH = {
   langFull: "Deutsch (CH)",
 
   nav: {
-    items: ["Home","Leistungen","Über uns","Bewertungen","Preise","Kontakt"],
-    links: ["/","leistungen","ueber-uns","technologie","preise","kontakt"],
+    items: ["Home","Leistungen","Über uns","Fallstudien","Preise","Kontakt"],
+    links: ["/","leistungen","ueber-uns","fallstudien","preise","kontakt"],
     cta: "Loslegen / Login",
     portal: "Zum Portal",
     settings: "Einstellungen",
@@ -21,28 +21,28 @@ export const deCH = {
   },
 
   hero: {
-    pre:"Wir bieten professionelle",
-    h1:"IT Services",
+    pre:"Wir bieten Premium",
+    h1:"IT-Support & Services",
     post:"für Arztpraxen in der Schweiz",
-    p:"Massgeschneiderte IT-Lösungen, sichere Infrastruktur und fortschrittliche Automatisierung — optimiert für medizinische Praxen und das Schweizer Gesundheitswesen.",
+    p:"Ihre Praxis-IT sicher und nDSG-konform. Wir bieten spezialisierte Arztpraxis Netzwerk-Lösungen und IT-Sicherheit nach FMH IT-Grundschutz.",
     btn1:"Mehr erfahren", btn2:"Kontakt aufnehmen",
     quote:"Offerte\nanfragen",
   },
 
   highlights: [
-    { t:"IT-Sicherheit & Compliance", d:"FMH IT-Grundschutz Audits, DSG-Konformität, Firewall und Endpoint-Schutz für Arztpraxen." },
-    { t:"Netzwerk & Infrastruktur", d:"VLAN-Segmentierung, OPNsense Firewall, WireGuard VPN für Multi-Standort-Praxen." },
-    { t:"Praxissoftware Integration", d:"tomedo EMR, Online-Terminbuchung, nexus-connect und Labor-Middleware-Anbindung." },
+    { t:"Praxissoftware Integration Schweiz", d:"Nahtlose Integration: tomedo Support Schweiz & axenita praxissoftware Experten." },
+    { t:"Cybersecurity & FMH IT-Grundschutz", d:"Cybersecurity Arztpraxis & FMH IT-Grundschutz Audit für höchste Datensicherheit." },
+    { t:"Medizinisches Netzwerk & HL7", d:"Sicheres Arztpraxis Netzwerk und Labor-Middleware HL7 Anbindung." },
   ],
 
   about: {
     tag:"ÜBER UNS",
     title:"Intelligente IT-Lösungen\nfür moderne Arztpraxen",
-    p:"Jerumed Nexus schliesst eine Lücke im Schweizer Gesundheitswesen: Arztpraxen brauchen IT-Partner, die nicht nur die Technik beherrschen, sondern auch die medizinischen Prozesse und regulatorischen Anforderungen verstehen. Unser Gründer bringt jahrelange Erfahrung in der Integration medizinischer Systeme mit.",
+    p:"Als spezialisierter IT-Partner für das Gesundheitswesen in der Schweiz verstehen wir die Bedürfnisse von Medizinern. Arztpraxen brauchen IT-Partner, die nicht nur die Technik beherrschen, sondern auch die medizinischen Prozesse und regulatorischen Anforderungen verstehen.",
     values:["Medizinisches Fachwissen","Technische Exzellenz","Schweizer Qualität","Proaktiver Service","Datenschutz-Fokus","Nachhaltiges Wachstum"],
     cards:[
       { t:"Swiss Hosted & DSG-konform", d:"Alle Daten bleiben in der Schweiz. Wir arbeiten nach FMH IT-Grundschutz." },
-      { t:"Ein Ansprechpartner", d:"Keine Ticket-Warteschlangen. Direkter Kontakt zum Techniker." },
+      { t:"Ein Ansprechpartner", d:"Keine Ticket-Warteschlangen. Premium IT Service Schweiz." },
     ],
   },
 
@@ -96,7 +96,7 @@ export const deCH = {
   services: {
     learnMore:"MEHR ERFAHREN",
     tag:"UNSERE LEISTUNGEN",
-    title:"IT-Dienstleistungen für\ndas Gesundheitswesen",
+    title:"IT-Support für Arztpraxen &\nMedizinische IT-Dienstleistungen",
     sub:"Von der Praxissoftware bis zur IT-Sicherheit — alle Leistungen aus einer Hand.",
     allBtn:"Alle Leistungen →",
     items:[
@@ -117,7 +117,7 @@ export const deCH = {
 
   checklist: {
     tag:"SICHERHEITS-CHECK",
-    title:"Ist Ihre Praxis-IT sicher?",
+    title:"Ist Ihre Praxis-IT sicher?\nFMH IT-Grundschutz Beratung",
     sub:"Beantworten Sie 6 Fragen — finden Sie heraus, wo Handlungsbedarf besteht.",
     items:[
       "Haben Sie eine professionelle Firewall (nicht nur den Router)?",
@@ -133,7 +133,7 @@ export const deCH = {
 
   pricing: {
     tag:"UNSERE PAKETE",
-    title:"Maßgeschneiderte Lösungen\nfür Ihre Praxis",
+    title:"nDSG IT Sicherheit Praxis &\nMaßgeschneiderte Lösungen",
     sub:"Wählen Sie aus unseren professionellen Paketen oder kontaktieren Sie uns für eine individuelle Lösung.",
     btn:"Mehr erfahren",
     plans:[
@@ -178,7 +178,7 @@ export const deCH = {
 
   tools: {
     tag:"UNSERE TOOLS & SOFTWARE",
-    title:"Professionelle Software für\nzuverlässigen IT-Betrieb",
+    title:"tomedo & Axenita Praxissoftware\nSupport für zuverlässigen Betrieb",
     items:["TeamViewer","AnyDesk","RustDesk","Docker","Kubernetes","Caddy","IONOS","Plesk","OPNsense","WireGuard","Ubuntu","3CX","WordPress","Figma","GitHub","Grafana","Let's Encrypt","Postfix"],
     groups:[
       { cat:"Fernwartung", val:"TeamViewer · AnyDesk · RustDesk" },
@@ -423,14 +423,14 @@ export const deCH = {
     impressum: {
       title:"Impressum",
       company:"Jerumed Nexus",
-      address:"[Adresse wird ergänzt]",
+      address:"Schweizweiter IT-Vor-Ort-Service & Remote-Betreuung (Einsatzgebiet: Zürich, Winterthur & Deutschschweiz)",
       email:"support@jerumed-nexus.ch",
       phone:"+41 44 50 56 207",
     },
     datenschutz: {
-      title:"Datenschutzerklärung",
-      intro:"Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. In dieser Datenschutzerklärung informieren wir Sie über die Verarbeitung personenbezogener Daten bei der Nutzung unserer Website.",
-      note:"Diese Seite wird noch vervollständigt.",
+      title:"Datenschutzerklärung (nDSG)",
+      intro:"Der Schutz Ihrer persönlichen Daten und die Wahrung des Berufsgeheimnisses im Schweizer Gesundheitswesen haben für Jerumed Nexus oberste Priorität. Die Datenbearbeitung erfolgt in strikter Übereinstimmung mit dem revidierten Schweizer Datenschutzgesetz (nDSG).",
+      note:"Sämtliche Web- und Supportsysteme werden ausschliesslich in Schweizer ISO-27001 zertifizierten Rechenzentren (Infomaniak Schweiz) betrieben. Kontaktdaten werden vertraulich behandelt und zu keinem Zeitpunkt an unbefugte Dritte weitergegeben.",
     },
   },
 
@@ -446,11 +446,13 @@ export const deCH = {
     },
     "netzwerk": {
       title:"Netzwerk & Infrastruktur",
-      heroSub:"Professionelles Netzwerkdesign für Arztpraxen — sicher, segmentiert und zukunftssicher.",
+      heroSub:"Professionelle IT-Netzwerke für Arztpraxen — sicher, segmentiert und DSG-konform für einen reibungslosen Praxisbetrieb.",
       sections:[
-        { t:"Was umfasst Netzwerk-Infrastruktur?", p:"Die Netzwerk-Infrastruktur einer Arztpraxis bildet das Fundament für alle digitalen Prozesse. Sie umfasst die physische Verkabelung, Router, Switches, Firewalls, WLAN-Access Points sowie die logische Segmentierung in verschiedene Netzwerkzonen. Ein professionell geplantes Netzwerk trennt klinische Systeme von Verwaltung und Gäste-WLAN." },
-        { t:"Warum ist Netzwerksegmentierung wichtig?", p:"In einer Arztpraxis müssen verschiedene Systeme voneinander isoliert werden: Medizinische Geräte, Praxis-Software, Verwaltungs-PCs und das Patienten-WLAN. Ohne VLAN-Segmentierung kann ein kompromittiertes Gerät im Gäste-WLAN potenziell auf Patientendaten zugreifen." },
-        { t:"Unsere Leistungen", items:["VLAN-Design und -Implementierung","OPNsense Firewall Setup und Management","WireGuard VPN für Multi-Standort-Praxen","Strukturierte Verkabelung nach EN 50173","WLAN-Ausleuchtung und -Optimierung","SD-WAN für redundante Anbindungen","Netzwerk-Monitoring und -Dokumentation","PoE-Switch-Konfiguration","VPN-Gateway für Homeoffice"] },
+        { t:"IT-Netzwerk für Arztpraxen: Das Fundament Ihrer Praxis", p:"Ein zuverlässiges und sicheres Netzwerk ist das Rückgrat jeder modernen Arztpraxis. Arztpraxis Netzwerke müssen besondere Anforderungen an Stabilität, Geschwindigkeit und Sicherheit erfüllen. Wir konzipieren und implementieren massgeschneiderte IT-Netzwerke, die den reibungslosen Betrieb von Praxissoftware, medizinischen Geräten und Patientenkommunikation gewährleisten." },
+        { t:"WLAN und Netzwerksegmentierung (VLAN)", p:"In einer Arztpraxis müssen verschiedene Systeme zwingend voneinander isoliert werden. Ein professionelles Netzwerk trennt sensible klinische Systeme, Praxissoftware, Verwaltungs-PCs und das Patienten-WLAN (Gäste-WLAN). Durch VLAN-Segmentierung stellen wir sicher, dass ein kompromittiertes Gerät im Gäste-Netzwerk keinen Zugriff auf vertrauliche Patientendaten im Hauptnetzwerk hat. Dies ist ein essenzieller Bestandteil für Arztpraxis Netzwerke." },
+        { t:"Sicherheit und Datenschutz (nDSG / FMH)", p:"Die Sicherheit von Patientendaten hat oberste Priorität. Unsere Netzwerklösungen für Arztpraxen sind strikt nach den Vorgaben des neuen Schweizer Datenschutzgesetzes (nDSG) und den Richtlinien des FMH IT-Grundschutzes konzipiert. Wir implementieren modernste Firewalls (OPNsense), verschlüsselte Verbindungen (VPN) und proaktives Monitoring, um Ihre Praxis-IT vor unbefugtem Zugriff und Cyberbedrohungen zu schützen." },
+        { t:"Warum ein spezialisiertes Arztpraxis Netzwerk?", p:"Allgemeine IT-Lösungen reichen für den medizinischen Bereich oft nicht aus. Ein spezialisiertes Netzwerk berücksichtigt die hohen Anforderungen medizinischer Hard- und Software (z.B. DICOM-Bildübertragung, HL7-Laboranbindung, EMR Integration). Wir kennen die spezifischen Workflows von Ärzten und MPA und optimieren Ihre Netzwerkinfrastruktur für maximale Effizienz im Praxisalltag." },
+        { t:"Unsere Netzwerk-Leistungen im Überblick", items:["Arztpraxis Netzwerkdesign und VLAN-Implementierung","Sichere Trennung von Praxis-, Geräte- und Gäste-WLAN","OPNsense Firewall Setup und proaktives Management","WireGuard VPN für sichere Multi-Standort-Praxen und Homeoffice","Strukturierte Verkabelung nach EN 50173 Standards","Professionelle WLAN-Ausleuchtung und Performance-Optimierung","Ausfallsichere Internetanbindung (SD-WAN/Failover)","24/7 Netzwerk-Monitoring und lückenlose Dokumentation","PoE-Switch-Konfiguration für IP-Telefonie und Kameras"] },
       ],
     },
     "server-cloud": {

@@ -1,9 +1,17 @@
-import { redirect } from 'next/navigation';
+import { redirect, permanentRedirect } from 'next/navigation';
 import { cookies } from 'next/headers';
+import { locales, type Locale } from '@/lib/translations';
 
-/** Send visitors to their last-chosen language (persisted by LocalePersist),
- *  defaulting to de-CH for first-time visitors. */
+/** 
+ * Send visitors to their last-chosen language (persisted by LocalePersist).
+ * For first-time visitors (like Googlebot), permanently redirect to de-CH 
+ * so search engines correctly map the root to the default locale. 
+ */
 export default function RootPage() {
-  const locale = cookies().get('jn_locale')?.value === 'en' ? 'en' : 'de-CH';
-  redirect(`/${locale}`);
+  const cookieLocale = cookies().get('jn_locale')?.value;
+  if (cookieLocale && locales.includes(cookieLocale as Locale)) {
+    redirect(`/${cookieLocale}`);
+  } else {
+    permanentRedirect('/de-CH');
+  }
 }

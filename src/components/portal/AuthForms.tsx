@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import { LangToggle } from "./PortalShell";
 import type { PortalDict, PortalLang } from "@/lib/portal-i18n";
 
@@ -26,8 +27,7 @@ function AuthSide({ title, items }: Readonly<{ title: string; items: readonly st
 function Brand() {
   return (
     <a href="/" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 9 }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo-mark.png" alt="" style={{ height: 30, width: "auto", display: "block" }} />
+      <Image src="/brand/logo-mark.png" alt="" width={50} height={30} style={{ height: 30, width: "auto", display: "block" }} />
       <span style={{ fontFamily: "'Libre Franklin',sans-serif", fontWeight: 800, fontSize: 20, color: "var(--ink)" }}>
         jerumed<span style={{ color: "var(--green)" }}>nexus</span>
       </span>
